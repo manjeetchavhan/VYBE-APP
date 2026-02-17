@@ -1,0 +1,24 @@
+{
+  "name": "@vybe-app/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@better-auth/expo": "^1.4.18",
+    "@vybe-app/env": "*",
+    "better-auth": "^1.4.18",
+    "dotenv": "^17.2.2",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@vybe-app/config": "*",
+    "typescript": "^5"
+  }
+}
