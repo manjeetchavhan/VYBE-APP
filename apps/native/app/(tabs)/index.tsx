@@ -1,9 +1,10 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { cn } from "heroui-native";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import {
   Image,
+  Modal,
   Pressable,
   ScrollView,
   Text,
@@ -12,8 +13,16 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const AVATAR_URL =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDMhm4NtkWV0L-k-5CbktqhVenl2XD1eWekN3-SN-cFBDmv3aL1Es2WuAP9PXvwq4kcWVlqaPoKde-p1R3-P2hYM6wgeCJXG6NCnj9cyOWsd16I2kmQLS0API4BHgKgOUYPSFV5rBkCDKwqx_0vmHq9Z71RVN36iNOI5a58SVlC3G-g8YUwACBlNQzuYa3y-ojgBbHaIBc0ZC5xs1JcY96NFSa-f_H34jVeIgDLptFqHOFD5UUjXNMjAMmRXNxhAWkGQA8pTfq2vkDH";
+const AREAS = [
+  "Mumbai South",
+  "Bandra West",
+  "Colaba",
+  "Juhu",
+  "South Delhi",
+  "Chandni Chowk",
+  "Shahpur Jat",
+  "Mehrauli",
+];
 
 const FESTIVALS = [
   {
@@ -37,16 +46,12 @@ const FESTIVALS = [
 const VIBE_CARDS = [
   {
     title: "Bridal Luxe",
-    subtitle: "1.2k people vibing",
-    tag: "Trending",
-    tagPrimary: true,
+    occasion: "Weddings",
     uri: "https://lh3.googleusercontent.com/aida-public/AB6AXuCa1lNx20_tOXnuHqIGtDsVlEkLvjuW3lMaRRAFnS12PfCzViMgLFxM0shH32CNYRYSUwJwAXLCGf9x-u76xnpOanr5dFcwOCF7JjWg9ldqc-pHJWXkmxdIhPwRyHxWTz6AIB86ZX3Lx8bqfGCTMKLMLCtullHxXQvCe2VslmP1lm7SZkL1shbV-gHH7bJu5MfW0MLLLVIq4HkLqz4AUOetEqmXlNkLziCb80IM1z6V4YAFvTZHI1TrN0cnDaSW8U8kM9kip5yMQ7US",
   },
   {
     title: "Streetwear",
-    subtitle: "850 people vibing",
-    tag: "New",
-    tagPrimary: false,
+    occasion: "Streetwear",
     uri: "https://lh3.googleusercontent.com/aida-public/AB6AXuAjyXBXcIEYdySjoHfa_ZEv1bm5tIbfo-6GqIhYie-sEAKiwFQ1j5Qj3nzYs4CxLN7ZwLZvoxCuC7LURXif3kuVQS6VcrGN848Y7at4801iVGTXye77WgRdw2p5cNkruEzDnkcy2Ibj4ZptsLRkJA41sMqjJxJQR8Ed_MLCgzDwIgrql2fHutQ11D7gmrs-zOAtEzWQJ98bXc0W3wwaZK3UmlXYoQlUhixQp6dXckVXGizmO_DZE6k27IFtw4-rJxHPNMtkQ0xqfQex",
   },
 ];
@@ -77,7 +82,7 @@ const CREATORS = [
   },
   {
     handle: "@PoojaLuxe",
-    uri: "https://lh3.googleusercontent.com/aida-public/AB6AXuDZmuAkPkhAhJiSUN_JHkjHOVnf4McRoSxBVpPr-EPE6zLKNfwg3ZNPKGxB0IsInH0ea9dL_aaY0Uhxev9HtWchJx4EVVrDqWc6_W7ZdmeT460w9dtjTg_980dos5ekpq7mKWxKPU8Ltl7qy3RPx1WRq8Fl7mZGibjZeDC2wzyiXZpJ9vDwrTiHyuHb54x9mOK4Lx0g3o_dknUJ8U3P97wHD-6ZxbD_8FsjFYz7RjEnFm1Vb8tF2B4hxIiypf-TKG4el_LPJBILITe-",
+    uri: "https://lh3.googleusercontent.com/aida-public/AB6AXuDZmuAkPkhAhJiSUN_JHkjHOVnf4McRoSxBVpPr-EPE6zLKNfwg3ZNPKGxB0IsInH0ea9dL_aaY0Uhxev9HpWchJx4EVVrDqWc6_W7ZdmeT460w9dtjTg_980dos5ekpq7mKWxKPU8Ltl7qy3RPx1WRq8Fl7mZGibjZeDC2wzyiXZpJ9vDwrTiHyuHb54x9mOK4Lx0g3o_dknUJ8U3P97wHD-6ZxbD_8FsjFYz7RjEnFm1Vb8tF2B4hxIiypf-TKG4el_LPJBILITe-",
     primary: false,
   },
 ];
@@ -90,50 +95,80 @@ export default function DiscoveryHome() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
+  const [currentArea, setCurrentArea] = useState("Mumbai South");
+  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [locationSearch, setLocationSearch] = useState("");
+
+  const filteredAreas = AREAS.filter((a) =>
+    a.toLowerCase().includes(locationSearch.toLowerCase())
+  );
+
   const onExploreArea = useCallback(() => {
     router.replace("/(tabs)/heatmap");
   }, [router]);
+
+  const onOccasionPress = useCallback(
+    (occasion: string) => {
+      router.push({
+        pathname: "/(tabs)/stores",
+        params: { occasion },
+      });
+    },
+    [router]
+  );
 
   return (
     <View
       className="flex-1 bg-background-light"
       style={{ paddingTop: insets.top }}
     >
+      {/* Top bar: location selector + notification */}
+      <View className="flex-row items-center px-5 pt-3 pb-2 gap-3 border-b border-zinc-100">
+        <Pressable
+          onPress={() => {
+            setLocationSearch("");
+            setShowLocationModal(true);
+          }}
+          className="flex-row items-center gap-3 flex-1"
+        >
+          <View className="w-8 h-8 rounded-full bg-primary/10 items-center justify-center">
+            <MaterialIcons name="location-on" size={18} color="#e92063" />
+          </View>
+          <View className="flex-1">
+            <Text
+              className="text-[10px] uppercase tracking-widest text-slate-400"
+              style={{ fontFamily: fontBold }}
+            >
+              Shopping in
+            </Text>
+            <View className="flex-row items-center gap-1">
+              <Text
+                className="text-base text-zinc-900"
+                style={{ fontFamily: fontBold }}
+                numberOfLines={1}
+              >
+                {currentArea}
+              </Text>
+              <MaterialIcons
+                name="keyboard-arrow-down"
+                size={20}
+                color="#e92063"
+              />
+            </View>
+          </View>
+        </Pressable>
+        <Pressable className="w-10 h-10 rounded-full bg-white items-center justify-center shadow-sm">
+          <MaterialIcons name="notifications" size={24} color="#e92063" />
+        </Pressable>
+      </View>
+
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 24 + 80 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Header */}
+        {/* Search bar */}
         <View className="px-4 pt-4 pb-2">
-          <View className="flex-row items-center justify-between mb-4">
-            <View className="flex-row items-center gap-3">
-              <View className="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
-                <Image
-                  source={{ uri: AVATAR_URL }}
-                  className="w-full h-full"
-                  resizeMode="cover"
-                />
-              </View>
-              <View>
-                <Text
-                  className="text-[10px] uppercase tracking-widest font-bold text-primary"
-                  style={{ fontFamily: fontBold }}
-                >
-                  Good Morning
-                </Text>
-                <Text
-                  className="text-lg leading-none text-zinc-900 mt-1"
-                  style={{ fontFamily: fontExtrabold }}
-                >
-                  VibeCheck
-                </Text>
-              </View>
-            </View>
-            <Pressable className="w-10 h-10 rounded-full bg-white items-center justify-center shadow-sm">
-              <MaterialIcons name="notifications" size={24} color="#e92063" />
-            </Pressable>
-          </View>
           <View className="flex-row items-center h-12 pl-4 pr-4 rounded-full bg-white shadow-sm">
             <MaterialIcons name="search" size={20} color="rgba(233,32,99,0.6)" />
             <TextInput
@@ -171,7 +206,11 @@ export default function DiscoveryHome() {
             className="gap-5"
           >
             {FESTIVALS.map((f) => (
-              <View key={f.label} className="items-center gap-2 mr-5">
+              <Pressable
+                key={f.label}
+                onPress={() => onOccasionPress(f.label)}
+                className="items-center gap-2 mr-5 active:opacity-75"
+              >
                 <View className="w-20 h-20 rounded-full p-1 bg-primary">
                   <View className="flex-1 rounded-full overflow-hidden border-2 border-white">
                     <Image
@@ -187,7 +226,7 @@ export default function DiscoveryHome() {
                 >
                   {f.label}
                 </Text>
-              </View>
+              </Pressable>
             ))}
           </ScrollView>
         </View>
@@ -205,45 +244,23 @@ export default function DiscoveryHome() {
           </View>
           <View className="flex-row gap-4">
             {VIBE_CARDS.map((v) => (
-              <Pressable key={v.title} className="flex-1 aspect-[3/4] rounded-xl overflow-hidden">
+              <Pressable
+                key={v.title}
+                className="flex-1 aspect-[3/4] rounded-xl overflow-hidden active:opacity-85"
+                onPress={() => onOccasionPress(v.occasion)}
+              >
                 <Image
                   source={{ uri: v.uri }}
                   className="absolute inset-0 w-full h-full"
                   resizeMode="cover"
                 />
-                <View className="absolute inset-0 bg-black/50" />
+                <View className="absolute inset-0 bg-black/40" />
                 <View className="absolute bottom-4 left-4 right-4">
-                  <View className="flex-row items-center gap-1 mb-1">
-                    <View
-                      className={cn(
-                        "w-4 h-4 rounded-full items-center justify-center",
-                        v.tagPrimary ? "bg-primary" : "bg-saffron"
-                      )}
-                    >
-                      <MaterialIcons
-                        name={v.tagPrimary ? "bolt" : "star"}
-                        size={10}
-                        color="white"
-                      />
-                    </View>
-                    <Text
-                      className="text-[10px] text-white/80 font-bold uppercase tracking-widest"
-                      style={{ fontFamily: fontBold }}
-                    >
-                      {v.tag}
-                    </Text>
-                  </View>
                   <Text
                     className="text-lg font-bold text-white"
                     style={{ fontFamily: fontBold }}
                   >
                     {v.title}
-                  </Text>
-                  <Text
-                    className="text-xs text-white/70"
-                    style={{ fontFamily }}
-                  >
-                    {v.subtitle}
                   </Text>
                 </View>
               </Pressable>
@@ -293,7 +310,7 @@ export default function DiscoveryHome() {
                       className="text-[10px] font-bold text-zinc-800"
                       style={{ fontFamily: fontBold }}
                     >
-                      Mumbai South
+                      {currentArea}
                     </Text>
                   </View>
                   <Pressable
@@ -351,6 +368,137 @@ export default function DiscoveryHome() {
           </ScrollView>
         </View>
       </ScrollView>
+
+      {/* Location picker modal */}
+      <Modal
+        visible={showLocationModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowLocationModal(false)}
+      >
+        <Pressable
+          className="flex-1 justify-end bg-black/40"
+          onPress={() => setShowLocationModal(false)}
+        >
+          <Pressable
+            className="bg-white rounded-t-3xl pt-4"
+            style={{ paddingBottom: insets.bottom + 24 }}
+            onPress={(e) => e.stopPropagation()}
+          >
+            {/* Handle */}
+            <View className="w-10 h-1 bg-slate-200 rounded-full self-center mb-4" />
+
+            {/* Title row */}
+            <View className="px-5 mb-4 flex-row items-center justify-between">
+              <Text
+                className="text-lg font-bold text-zinc-900"
+                style={{ fontFamily: fontBold }}
+              >
+                Choose Location
+              </Text>
+              <Pressable
+                onPress={() => setShowLocationModal(false)}
+                className="w-8 h-8 rounded-full bg-zinc-100 items-center justify-center"
+              >
+                <MaterialIcons name="close" size={18} color="#64748b" />
+              </Pressable>
+            </View>
+
+            {/* Search bar */}
+            <View className="mx-5 mb-4 flex-row items-center h-12 px-4 bg-zinc-50 border border-zinc-200 rounded-full gap-3">
+              <MaterialIcons name="search" size={20} color="#e92063" />
+              <TextInput
+                className="flex-1 text-sm text-zinc-800"
+                placeholder="Search area or city..."
+                placeholderTextColor="#94a3b8"
+                value={locationSearch}
+                onChangeText={setLocationSearch}
+                autoFocus
+                style={{ fontFamily }}
+              />
+              {locationSearch.length > 0 && (
+                <Pressable onPress={() => setLocationSearch("")}>
+                  <MaterialIcons name="cancel" size={18} color="#94a3b8" />
+                </Pressable>
+              )}
+            </View>
+
+            {/* Use current location shortcut */}
+            <Pressable
+              className="mx-5 mb-2 flex-row items-center gap-3 py-3 border-b border-zinc-100"
+              onPress={() => {
+                setCurrentArea("Current Location");
+                setShowLocationModal(false);
+              }}
+            >
+              <View className="w-9 h-9 rounded-full bg-primary/10 items-center justify-center">
+                <MaterialIcons name="my-location" size={18} color="#e92063" />
+              </View>
+              <View>
+                <Text
+                  className="text-sm font-bold text-primary"
+                  style={{ fontFamily: fontBold }}
+                >
+                  Use current location
+                </Text>
+                <Text
+                  className="text-[11px] text-slate-400"
+                  style={{ fontFamily }}
+                >
+                  Detect automatically
+                </Text>
+              </View>
+            </Pressable>
+
+            {/* Area list */}
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              style={{ maxHeight: 300 }}
+              keyboardShouldPersistTaps="always"
+            >
+              {filteredAreas.map((area) => (
+                <Pressable
+                  key={area}
+                  onPress={() => {
+                    setCurrentArea(area);
+                    setShowLocationModal(false);
+                  }}
+                  className="px-5 py-4 flex-row items-center justify-between border-b border-zinc-50"
+                >
+                  <View className="flex-row items-center gap-3">
+                    <View className="w-8 h-8 rounded-full bg-zinc-100 items-center justify-center">
+                      <MaterialIcons
+                        name="location-on"
+                        size={16}
+                        color="#94a3b8"
+                      />
+                    </View>
+                    <Text
+                      className="text-base text-zinc-800"
+                      style={{ fontFamily }}
+                    >
+                      {area}
+                    </Text>
+                  </View>
+                  {currentArea === area && (
+                    <MaterialIcons name="check" size={20} color="#e92063" />
+                  )}
+                </Pressable>
+              ))}
+              {filteredAreas.length === 0 && (
+                <View className="py-8 items-center">
+                  <Text
+                    className="text-sm text-slate-400"
+                    style={{ fontFamily }}
+                  >
+                    No areas found
+                  </Text>
+                </View>
+              )}
+            </ScrollView>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   );
 }

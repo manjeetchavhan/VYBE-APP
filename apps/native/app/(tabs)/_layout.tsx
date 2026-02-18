@@ -51,6 +51,21 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="cart"
+        options={{
+          title: "Bag",
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <MaterialIcons name="shopping-bag" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="stores"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
         name="two"
         options={{
           href: null,
