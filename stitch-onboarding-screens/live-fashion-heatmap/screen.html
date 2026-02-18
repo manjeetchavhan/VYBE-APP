@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeCheck - Live Heatmap Mumbai</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e92063",
+                        "saffron": "#ff9933",
+                        "gold": "#ffcc00",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211116",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .heatmap-overlay {
+            background: radial-gradient(circle, rgba(233,32,99,0.6) 0%, rgba(255,153,51,0.4) 40%, rgba(255,204,0,0) 70%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 overflow-hidden font-display">
+<div class="relative h-screen w-full flex flex-col">
+<!-- Interactive Map Base (Full Screen Background) -->
+<div class="absolute inset-0 z-0 bg-[#e5e7eb] dark:bg-slate-900">
+<div class="relative w-full h-full overflow-hidden">
+<!-- Placeholder for Mumbai Map -->
+<img class="w-full h-full object-cover opacity-60 grayscale-[0.3]" data-alt="Stylized map of Mumbai city streets" data-location="Mumbai, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyGqV8ikBvoWB-rzofsTnNj66tDyEZPp_AIJVpLTDjaemh5lUsjP96jn9805HzV3vVp7f-TW3yzzQg7ppYxRt_gdNp30J5NqwHAxKN0hvz5DmJn30vyXGooaGs6MND_eWsR7ecM4FFBsMdu2bOXDh4_JDVMim0l7Nl0UvV-yO4M8F0c7Xge8-ywvLEEsPOBiNkJtaNeK79SYEB1WMHAqCbRgcTDf9DNPbNGmWjweL2UfAKbaLkEr0g1F8YSXzzLvb-qfnG-ZoD-svO"/>
+<!-- Heatmap Glow Overlays -->
+<!-- Bandra Hotspot -->
+<div class="absolute top-[30%] left-[40%] w-64 h-64 heatmap-overlay rounded-full flex items-center justify-center">
+<div class="w-4 h-4 bg-primary rounded-full animate-ping opacity-75"></div>
+<div class="absolute w-3 h-3 bg-primary rounded-full"></div>
+</div>
+<!-- Kala Ghoda Hotspot -->
+<div class="absolute bottom-[25%] left-[55%] w-48 h-48 heatmap-overlay rounded-full opacity-80 flex items-center justify-center">
+<div class="w-3 h-3 bg-saffron rounded-full animate-pulse"></div>
+</div>
+<!-- Colaba Hotspot -->
+<div class="absolute bottom-[15%] left-[48%] w-56 h-56 heatmap-overlay rounded-full opacity-70 flex items-center justify-center">
+<div class="w-3 h-3 bg-gold rounded-full"></div>
+</div>
+<!-- Pulse Indicators for peaking stores -->
+<div class="absolute top-[45%] left-[42%] flex flex-col items-center">
+<div class="p-2 bg-white rounded-full shadow-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">local_mall</span>
+</div>
+<div class="mt-1 px-2 py-0.5 bg-primary text-white text-[10px] font-bold rounded-full uppercase tracking-wider">LIT NOW</div>
+</div>
+</div>
+</div>
+<!-- Top Navigation / Search -->
+<div class="relative z-20 p-4 pt-12">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<button class="size-12 rounded-full glass-card flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-slate-700">menu</span>
+</button>
+<div class="flex-1 glass-card rounded-full h-12 flex items-center px-4 gap-2 shadow-sm border border-white/50">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-medium placeholder:text-slate-400" placeholder="Search Bandra, Kala Ghoda..." type="text"/>
+</div>
+<button class="size-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Chips/Filters -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 shadow-sm text-white">
+<span class="material-symbols-outlined text-lg">local_fire_department</span>
+<p class="text-xs font-semibold">Live Heat</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full glass-card px-4 shadow-sm border border-white/50">
+<span class="material-symbols-outlined text-lg text-slate-600">storefront</span>
+<p class="text-xs font-semibold">Boutiques</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full glass-card px-4 shadow-sm border border-white/50">
+<span class="material-symbols-outlined text-lg text-slate-600">styler</span>
+<p class="text-xs font-semibold">Thrift</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full glass-card px-4 shadow-sm border border-white/50">
+<span class="material-symbols-outlined text-lg text-slate-600">event</span>
+<p class="text-xs font-semibold">Pop-ups</p>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Side Floating Controls -->
+<div class="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3">
+<button class="size-12 rounded-full glass-card flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-slate-700">my_location</span>
+</button>
+<div class="flex flex-col rounded-full glass-card p-1 shadow-md gap-1">
+<button class="size-10 rounded-full hover:bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-700">add</span>
+</button>
+<div class="h-px w-6 mx-auto bg-slate-200"></div>
+<button class="size-10 rounded-full hover:bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-700">remove</span>
+</button>
+</div>
+<button class="size-12 rounded-full glass-card flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-slate-700">layers</span>
+</button>
+</div>
+<!-- Heat Legend -->
+<div class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 backdrop-blur-md rounded-full py-4 px-2 shadow-sm border border-white/50 flex flex-col items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-1 h-24 rounded-full bg-gradient-to-t from-gold via-saffron to-primary"></div>
+<div class="w-2 h-2 rounded-full bg-gold"></div>
+<p class="[writing-mode:vertical-lr] text-[8px] font-bold uppercase tracking-widest text-slate-500 mt-2">Activity</p>
+</div>
+<!-- Bottom Sheet / Floating Info Card -->
+<div class="mt-auto relative z-20 p-4 pb-8">
+<div class="glass-card rounded-xl p-5 shadow-xl border border-white/60">
+<div class="flex items-center justify-between mb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-xl font-bold text-slate-900">Bandra West</h3>
+<span class="flex items-center gap-1 bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Trending Now</span>
+</div>
+<p class="text-sm text-slate-500 font-medium">Boho-Chic &amp; Artisanal Vibe</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-bold text-primary">42</p>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Live Stores</p>
+</div>
+</div>
+<div class="flex gap-4 mb-5 overflow-x-auto no-scrollbar">
+<div class="flex-shrink-0 w-32">
+<div class="relative h-20 w-full rounded-lg overflow-hidden mb-2 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Fashion boutique interior with colorful clothes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7_0Mma4lW_3iN-HFYEW7bTxJKZNonvtNmB-dat38nb4zlcpoCU9khrv4w8zmlSwvXBYR7--7uil4A2rbA6KOci3G-VB98-svRcgJaAHjfJBpdYs5CE6DNFy1YuWJsGF5QiZAVhk6TqAYZJjMdhY8-Nk9pwD8ueN2xb8qBViBNlYua9ZkVumsflYgAWGgGbk4sZ1t12qHJGf_0YrEX5WH_cyAKhu3sPIdC6dL_wRoWc23bMEvQjCgWH54CSEO1hpK3-aPBQsVTVdeP"/>
+<div class="absolute top-1 right-1 bg-white/90 px-1.5 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px] text-primary fill-1">star</span>
+<span class="text-[10px] font-bold text-slate-800">4.8</span>
+</div>
+</div>
+<p class="text-[11px] font-bold text-slate-800 truncate">The Pali Village Store</p>
+</div>
+<div class="flex-shrink-0 w-32">
+<div class="relative h-20 w-full rounded-lg overflow-hidden mb-2 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Modern high-end minimal fashion store" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIUkS6071njWmD7ng04iOVkZMwdU4-1xGwpoM8kPPhr7U8kCKV3nitYTzBNB6Kc-v5uF0TK6jx8bGfg9zSdgfudUnHwskSdnQRwOYdIpOGpJGQFG78_tJsLKKYfSfFwNWF6GSFk815xPekQ2kXGV9eFPjHFjbcaOGFwuOpUiF4t-q9fsxTwyKQTOQ15E9iN_ZCqfTbWwx_L_seNIg7VFmNdGiicqemRFRJQ_yMPug4hpBJ5wab5i6-0tZlWE4nh5jpjWinxZSZ4g4e"/>
+<div class="absolute top-1 right-1 bg-white/90 px-1.5 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px] text-primary fill-1">star</span>
+<span class="text-[10px] font-bold text-slate-800">4.9</span>
+</div>
+</div>
+<p class="text-[11px] font-bold text-slate-800 truncate">Nimai Artisanal</p>
+</div>
+<div class="flex-shrink-0 w-32">
+<div class="relative h-20 w-full rounded-lg overflow-hidden mb-2 shadow-sm border-2 border-primary/30">
+<img class="w-full h-full object-cover" data-alt="Bohemian accessory store with gold jewelry" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH12H9BRhNzDnWNmcIVXoz4_yvU6FnJS46pnhox2JVCfIyuAZeR_a94eVw-C9dRfQC7xyAUjGJ0Yepo-l6QnvsxfZDgByN5L0xAG3BLw7RQhdTdUkn5_lo2cXsgV6PdjyCsr1f8D1Gitx7iUu8hy4yI-tEwFALybBWQvzURj-3vdyEzftuIdLGEebuymsPSe_Ro7QyQ1hchFK-5wgGfUGv1MG_ficNZuNhx0gLFDghRK2JPzl9ugBvNCZXvtDmgsT09gXlWPdmKUJ4"/>
+<div class="absolute top-1 right-1 bg-primary px-1.5 py-0.5 rounded-full flex items-center gap-1">
+<span class="text-[8px] font-bold text-white uppercase">Hot Spot</span>
+</div>
+</div>
+<p class="text-[11px] font-bold text-slate-800 truncate">Curio Cottage</p>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-lg">explore</span>
+<span>Explore Bandra's Best</span>
+</button>
+</div>
+</div>
+<!-- Bottom Tab Bar -->
+<div class="relative z-20 bg-white border-t border-slate-100 px-6 py-3 flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">map</span>
+<p class="text-[10px] font-bold">Map</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">explore</span>
+<p class="text-[10px] font-bold">Discover</p>
+</a>
+<div class="relative -top-6">
+<button class="size-14 rounded-full bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/40 border-4 border-white">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<p class="text-[10px] font-bold">Drops</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-bold">Profile</p>
+</a>
+</div>
+</div>
+</body></html>

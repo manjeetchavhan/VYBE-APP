@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeCheck - Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e92063",
+                        "saffron": "#ff9933",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211116",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .mesh-gradient-festive {
+            background: radial-gradient(at 0% 0%, #e92063 0%, transparent 50%),
+                        radial-gradient(at 100% 0%, #ff9933 0%, transparent 50%),
+                        radial-gradient(at 100% 100%, #e92063 0%, transparent 50%),
+                        radial-gradient(at 0% 100%, #ff9933 0%, transparent 50%);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#1b0e12] dark:text-white min-h-screen pb-24">
+<!-- Header & Search Section -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-4 pb-2">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary p-0.5">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="User profile avatar smiling woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDMhm4NtkWV0L-k-5CbktqhVenl2XD1eWekN3-SN-cFBDmv3aL1Es2WuAP9PXvwq4kcWVlqaPoKde-p1R3-P2hYM6wgeCJXG6NCnj9cyOWsd16I2kmQLS0API4BHgKgOUYPSFV5rBkCDKwqx_0vmHq9Z71RVN36iNOI5a58SVlC3G-g8YUwACBlNQzuYa3y-ojgBbHaIBc0ZC5xs1JcY96NFSa-f_H34jVeIgDLptFqHOFD5UUjXNMjAMmRXNxhAWkGQA8pTfq2vkDH')"></div>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest font-bold text-primary">Good Morning</p>
+<h1 class="text-lg font-extrabold leading-none">VibeCheck</h1>
+</div>
+</div>
+<button class="size-10 flex items-center justify-center rounded-full bg-white dark:bg-zinc-800 shadow-sm">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary/60">search</span>
+</div>
+<input class="w-full h-12 pl-12 pr-12 rounded-full border-none bg-white dark:bg-zinc-800 shadow-sm focus:ring-2 focus:ring-primary transition-all placeholder:text-zinc-400 text-sm" placeholder="Search vibes, festivals, or styles..." type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-primary cursor-pointer">photo_camera</span>
+</div>
+</div>
+</header>
+<!-- Browse by Festival -->
+<section class="mt-6">
+<div class="px-4 flex items-center justify-between mb-4">
+<h2 class="text-xl font-extrabold tracking-tight">Celebrate in Style</h2>
+<span class="text-xs font-bold text-primary">View All</span>
+</div>
+<div class="flex gap-5 overflow-x-auto px-4 pb-2 hide-scrollbar">
+<!-- Festival Item -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="size-20 rounded-full p-1 bg-gradient-to-tr from-primary to-saffron shadow-lg">
+<div class="w-full h-full rounded-full bg-cover bg-center border-2 border-white dark:border-zinc-900" data-alt="Diwali lamps and vibrant festival lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKRm89leczPNsbRdunvhA9wm0125Gb2BEO_eKA3V2sOCQ-vHDKDZwXia1hsXyHBYyHrzbEntZbw3Gu5IcgOCwmzW99_zxN6eWUTzmlVZnC4KUHD6B6igl2RV_FusTAB5t3NOeg15xAi5P1vBI9eUUfBFwi6kfNMe5pzVr2gRD7DeOWUPfWXwcZ8Iz7FzVaXguqh2gMdJs-xKlFzz27Iw1OXv7W_O6cuF1-zUZ1eAJTB05TZhhnl6il9_ZXb1oXHYSC6C0GlkwosOLr')"></div>
+</div>
+<span class="text-xs font-bold">Diwali</span>
+</div>
+<!-- Festival Item -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="size-20 rounded-full p-1 bg-gradient-to-tr from-primary to-saffron opacity-80">
+<div class="w-full h-full rounded-full bg-cover bg-center border-2 border-white dark:border-zinc-900" data-alt="Navratri traditional dance and colors" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0lEAa0jtqakW5wdIRWnzi_HD8IiKr652KYowj0wxOymk_oUsLiLOt8SvABQdDk6jznZFOgYHvT5eYJ9ScGihGORD-tfbVFjLoMnYaraLQQ21jLt8TpCTP_06mzCyl2ZOAnDQgmLb2twIchHzoOvGWozL56dG_-pVemOCAGZkVG57xMXWKC8WGiQjFDva_80gy83n2TJzJjIwFzLmcYsuwtxKkiICHpRQIbuZp-WOu6gvjHnhJXAyvZXnSZV6Ue-oNAIJICeNxfboG')"></div>
+</div>
+<span class="text-xs font-bold">Navratri</span>
+</div>
+<!-- Festival Item -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="size-20 rounded-full p-1 bg-gradient-to-tr from-primary to-saffron opacity-80">
+<div class="w-full h-full rounded-full bg-cover bg-center border-2 border-white dark:border-zinc-900" data-alt="Luxury wedding setup with gold accents" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDb-HtOUJYcXVDSWMkJiNLQ-g269dI-UETK6IiHWpwFGHgOJgrZEjullbVJpnuzSg2WtUfhXR99gSXnl3IOTV1CwY2fbge-n4c4vux88RmD7X1HItpIjd24WXpokEAZ6zXNINGbAdLu1M3scnThPZArVPcpRS3LhKv1BBzJ-Fg17teTqOmauChyJQSx-LP874n9yoLclQ2ZMAUofN5wJHuzcbZM3wMQq3Qnlap_FFTOHtk0hcF4g20HXhG46Cpw7M3ZsTbMgLDd4eDw')"></div>
+</div>
+<span class="text-xs font-bold">Weddings</span>
+</div>
+<!-- Festival Item -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="size-20 rounded-full p-1 bg-gradient-to-tr from-primary to-saffron opacity-80">
+<div class="w-full h-full rounded-full bg-cover bg-center border-2 border-white dark:border-zinc-900" data-alt="Fashion week runway model" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfsa1-PKu5oycZUXoJLwRrVgyywNPGaiDFDUTShiZ8b-8kNq8sHBQKbnxVQQJLolF7RkCOr_cbF1RplnhdRr-YrPJTuIOi1m0DOzCUaBXQWo9Vnzvtfo6a1M7NTFbBojhwRlc2F2XhAAn-Btk0L7c4jPPXS2NBQ7tqeKshJft8keKnTM2Dcb0rxCadsNtIG5CNJRSTzSJEVaWrp2rx4w6qU4QbLiGDmcq3Kg_tlQGrKRQgOvR2YDVCLJqhhrUvapKkHqudt2Ct1ehn')"></div>
+</div>
+<span class="text-xs font-bold">Resort</span>
+</div>
+</div>
+</section>
+<!-- Browse by Vibe -->
+<section class="mt-8 px-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-extrabold tracking-tight">Shop the Mood</h2>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-zinc-400">grid_view</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Vibe Card 1 -->
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Bridal luxury fashion editorial portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCa1lNx20_tOXnuHqIGtDsVlEkLvjuW3lMaRRAFnS12PfCzViMgLFxM0shH32CNYRYSUwJwAXLCGf9x-u76xnpOanr5dFcwOCF7JjWg9ldqc-pHJWXkmxdIhPwRyHxWTz6AIB86ZX3Lx8bqfGCTMKLMLCtullHxXQvCe2VslmP1lm7SZkL1shbV-gHH7bJu5MfW0MLLLVIq4HkLqz4AUOetEqmXlNkLziCb80IM1z6V4YAFvTZHI1TrN0cnDaSW8U8kM9kip5yMQ7US')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<div class="flex items-center gap-1 mb-1">
+<span class="flex size-4 items-center justify-center rounded-full bg-primary text-[8px] text-white">
+<span class="material-symbols-outlined text-[10px]">bolt</span>
+</span>
+<span class="text-[10px] text-white/80 font-bold uppercase tracking-widest">Trending</span>
+</div>
+<h3 class="text-lg font-bold text-white leading-tight">Bridal Luxe</h3>
+<p class="text-xs text-white/70">1.2k people vibing</p>
+</div>
+</div>
+<!-- Vibe Card 2 -->
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Urban streetwear edgy lifestyle shot" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjyXBXcIEYdySjoHfa_ZEv1bm5tIbfo-6GqIhYie-sEAKiwFQ1j5Qj3nzYs4CxLN7ZwLZvoxCuC7LURXif3kuVQS6VcrGN848Y7at4801iVGTXye77WgRdw2p5cNkruEzDnkcy2Ibj4ZptsLRkJA41sMqjJxJQR8Ed_MLCgzDwIgrql2fHutQ11D7gmrs-zOAtEzWQJ98bXc0W3wwaZK3UmlXYoQlUhixQp6dXckVXGizmO_DZE6k27IFtw4-rJxHPNMtkQ0xqfQex')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<div class="flex items-center gap-1 mb-1">
+<span class="flex size-4 items-center justify-center rounded-full bg-saffron text-[8px] text-white">
+<span class="material-symbols-outlined text-[10px]">star</span>
+</span>
+<span class="text-[10px] text-white/80 font-bold uppercase tracking-widest">New</span>
+</div>
+<h3 class="text-lg font-bold text-white leading-tight">Streetwear</h3>
+<p class="text-xs text-white/70">850 people vibing</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fashion Heatmap Teaser -->
+<section class="mt-8 px-4">
+<div class="bg-primary/5 dark:bg-primary/10 rounded-xl overflow-hidden border border-primary/20">
+<div class="p-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-xl font-extrabold tracking-tight">The Hotlist</h2>
+<div class="px-2 py-1 rounded-full bg-primary text-[10px] font-bold text-white animate-pulse uppercase">Live Heatmap</div>
+</div>
+<p class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">Real-time style pulse in your city. See what's trending where.</p>
+<div class="relative h-48 w-full rounded-xl overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+<!-- Stylized Map Graphic -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 grayscale" data-location="Mumbai" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSIRaqFA-gWWZg5ikU6-fX4-ROr39ZF-YbREiBdzYFmB315OIljLma4omyes7J_hNTfG2Q_D0BdX6a_lk2I2Pwtz52F_p4TfCuY8w_dFJ5WNTUKA1bVc_gf4Ta8hgdaoEBlLzZOxdsb4i7095d0D6odcYpslHT8FqqTQDyrChXPMv0GCIWqNgHVuF0cW0RFWeheBAwMMq2AcTczeSIurS-6MhASwGlAPYfV0x02BR_rlCnwAJxvaBPNkrww6ZFLXSCHLBb4HRAyXAE')"></div>
+<div class="absolute inset-0 mesh-gradient-festive mix-blend-overlay opacity-60"></div>
+<!-- Pulsating Map Points -->
+<div class="absolute top-1/4 left-1/3 size-6">
+<div class="absolute inset-0 rounded-full bg-primary/40 animate-ping"></div>
+<div class="absolute inset-1 rounded-full bg-primary shadow-lg border-2 border-white"></div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 size-8">
+<div class="absolute inset-0 rounded-full bg-saffron/40 animate-ping" style="animation-delay: 1s"></div>
+<div class="absolute inset-1 rounded-full bg-saffron shadow-lg border-2 border-white"></div>
+</div>
+<div class="absolute top-1/2 right-1/2 size-4">
+<div class="absolute inset-0 rounded-full bg-primary/40 animate-ping" style="animation-delay: 0.5s"></div>
+<div class="absolute inset-1 rounded-full bg-primary shadow-lg border-2 border-white"></div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+<div class="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+<span class="text-[10px] font-bold">Mumbai South</span>
+</div>
+<div class="text-[10px] font-bold text-white bg-primary px-3 py-1.5 rounded-full shadow-lg cursor-pointer">Explore Area</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof Quick View -->
+<section class="mt-8 px-4">
+<h2 class="text-xl font-extrabold tracking-tight mb-4">Trending Creators</h2>
+<div class="flex gap-4 overflow-x-auto pb-4 hide-scrollbar">
+<div class="shrink-0 flex flex-col items-center gap-2">
+<div class="size-14 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Social media fashion influencer headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDukO71p2-mVI2LjQ4PEu09QAoVUNq2vgBoZXK9P2bv9Ik1yogVwZ8y_UQOdyJT5Wmch4C5QOIVRtAAs0JEcwFMX2thsh5Hy8sbc3j3fkRlKi8hjFXe8CDyPTDonaAMhWKVIc8dKfXyV73qc-Qg3PV3tTPxPw8DZ360aqJvCoagF6A5J7ia6G9dyUFgbQsOMENr93NgCm3Wfu8O_zWfMRh0YPV5dKvDMKI8W5b7MpgO6twMMWaJwxdtBnVDYc6Y69iroDl8BSWo32Rv"/>
+</div>
+<span class="text-[10px] font-medium">@Aisha_Vibes</span>
+</div>
+<div class="shrink-0 flex flex-col items-center gap-2">
+<div class="size-14 rounded-full border-2 border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Male fashion creator profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGHJKqHRCy9QsliLV9IfnsFRYymw1KyzO-A7dn-_BxDvZ8udWI4Vgk6irzi2ww-ty0XHJqJcpk7IGZCGuUq7or1Lp_3a0UmJ-lQ9RXdzGT-tDD3p2XdbfTGqEIKbVZ15cJJfspSSx3Zh-wogWnZii-eeMCJvQD3zysXB7kY6h6aIY98XiXzok3P0DmfwbZ0Ty1JC3Bx95UlGhN3a4rqJ1JPDII-zCDIluh2PZw6DoGESMOSwITWXBIvFNlBi1yzNGagBAaZTQcDkBn"/>
+</div>
+<span class="text-[10px] font-medium">@KabirStyles</span>
+</div>
+<div class="shrink-0 flex flex-col items-center gap-2">
+<div class="size-14 rounded-full border-2 border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Female lifestyle model portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyQrzbYG8095NGM474lRVczEtV_hZr1IIR8k0MpfPO0xFIqD5fm6qJOpagywb0Rq3IRS1tTuTYxJncmD4kcuUn64vEAmj7QvXBoBC0Uy7aJZX3MtOcX39QibSV9DYESY2PDfsFSEtXcH_g-VoAz7MtSj0OnzY9v7fUcOgIBc7yJfVwtQEq47D-1YbTKQ9ANPO7x38cy-wcjpbVOYALj_iGfJCH2TbFPeKX9T9UtW-Be9jGICDL-OcYPDaG4xPJWgejoGRaPdquN68n"/>
+</div>
+<span class="text-[10px] font-medium">@Riya_Chic</span>
+</div>
+<div class="shrink-0 flex flex-col items-center gap-2">
+<div class="size-14 rounded-full border-2 border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Male fashion influencer posing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1taUdzEElYnMfEzvXx3QcJ6rE2PwbimVbnDyd2LS6hNI1K48ibN-9n3Ftc3iiZ41j0hamtqM3hsjyQOVw6FSKHNzfS7m621zMlEMal4daPydinbmnR-40iJdQG3s2Qp3I-cBl-IO02vuATOfv1Zarj8VaoAqGlT6m2hm0CFnbkN8Em0f6bf6ff5tcBBzfrJtciMyCwhSTvAd3H0IuoG7YOexzjMo1Mcl_P_ZTB5TcvEtSFJx0JJuyAUizzsQtgqU1Bj0nzUSqdi3f"/>
+</div>
+<span class="text-[10px] font-medium">@Arjun_Edit</span>
+</div>
+<div class="shrink-0 flex flex-col items-center gap-2">
+<div class="size-14 rounded-full border-2 border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Female beauty influencer portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZmuAkPkhAhJiSUN_JHkjHOVnf4McRoSxBVpPr-EPE6zLKNfwg3ZNPKGxB0IsInH0ea9dL_aaY0Uhxev9HtWchJx4EVVrDqWc6_W7ZdmeT460w9dtjTg_980dos5ekpq7mKWxKPU8Ltl7qy3RPx1WRq8Fl7mZGibjZeDC2wzyiXZpJ9vDwrTiHyuHb54x9mOK4Lx0g3o_dknUJ8U3P97wHD-6ZxbD_8FsjFYz7RjEnFm1Vb8tF2B4hxIiypf-TKG4el_LPJBILITe-"/>
+</div>
+<span class="text-[10px] font-medium">@PoojaLuxe</span>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-6 left-6 right-6 z-50">
+<div class="bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl rounded-full shadow-2xl border border-white/20 dark:border-zinc-800 flex items-center justify-between px-2 py-2">
+<a class="flex flex-col items-center justify-center size-12 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">home</span>
+<span class="text-[8px] font-bold uppercase mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center size-12 text-zinc-400" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[8px] font-bold uppercase mt-0.5">Explore</span>
+</a>
+<div class="relative -top-6">
+<button class="size-14 rounded-full bg-gradient-to-tr from-primary to-saffron shadow-lg shadow-primary/40 flex items-center justify-center text-white border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center size-12 text-zinc-400" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[8px] font-bold uppercase mt-0.5">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center size-12 text-zinc-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[8px] font-bold uppercase mt-0.5">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

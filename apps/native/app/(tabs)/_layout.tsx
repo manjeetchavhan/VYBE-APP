@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { useThemeColor } from "heroui-native";
 
@@ -28,17 +28,32 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-            <Ionicons name="home" size={size} color={color} />
+            <MaterialIcons name="home" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="planner"
+        options={{
+          title: "Planner",
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <MaterialIcons name="route" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="heatmap"
+        options={{
+          title: "Map",
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <MaterialIcons name="map" size={size} color={color} />
           ),
         }}
       />
       <Tabs.Screen
         name="two"
         options={{
-          title: "Explore",
-          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-            <Ionicons name="compass" size={size} color={color} />
-          ),
+          href: null,
         }}
       />
     </Tabs>

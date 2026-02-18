@@ -3,3 +3,13 @@
 @import "heroui-native/styles";
 
 @source './node_modules/heroui-native/lib';
+
+/* Stitch design tokens */
+@theme {
+  --color-primary: #e92063;
+  --color-saffron: #ff9933;
+  --color-gold: #ffcc00;
+  --color-background-light: #f8f6f6;
+  --color-background-dark: #211116;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
